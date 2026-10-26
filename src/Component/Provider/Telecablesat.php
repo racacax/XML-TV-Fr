@@ -45,7 +45,8 @@ class Telecablesat extends AbstractProvider implements ProviderInterface
     {
         $content = $this->getContent($url);
         if (!empty($content)) {
-            $content = explode('<div class="top-menu">', $content)[1];
+            // The menu is not always delimited by the website: keep the whole page in that case
+            $content = explode('<div class="top-menu">', $content)[1] ?? $content;
             $content = explode('<h2>Prochains épisodes</h2>', $content)[0];
             $content = str_replace('<br>', "\n", $content);
             $content = str_replace('<br />', "\n", $content);
@@ -132,7 +133,8 @@ class Telecablesat extends AbstractProvider implements ProviderInterface
             $content = $this->getContent($url);
             preg_match_all('/logos_chaines\/(.*?).png" title="(.*?)"/', $content, $channels);
             $channelIndex = array_search($channel_id, $channels[1]);
-            if ($channelIndex >= 0) {
+            // array_search returns false when the channel is not on the page (false >= 0 is true)
+            if ($channelIndex !== false) {
                 $channelContent = @explode('<div class="row">', explode("<div class='paging'>", $content)[0])[$channelIndex + 1];
                 if (!empty($channelContent)) {
                     preg_match_all('/data-start="(.*?)" data-end="(.*?)"/', $channelContent, $times);

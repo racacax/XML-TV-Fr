@@ -108,16 +108,33 @@ abstract class AbstractProvider
     }
 
     /**
+     * For guides that only give the time of the programs: the hour when the clocks go back (02:00 to 03:00 in October)
+     * exists twice. The second one is the right one when the first one would start before the end of the previous
+     * program (the end is only known when the guide gives a duration).
+     */
+    protected function resolveRepeatedHour(\DateTimeImmutable $start, ?\DateTimeImmutable $previousEnd): \DateTimeImmutable
+    {
+        $second = $start->setTimestamp($start->getTimestamp() + 3600);
+        $isRepeatedHour = $second->format('H:i') === $start->format('H:i') && $second->getOffset() !== $start->getOffset();
+        if ($isRepeatedHour && $previousEnd !== null && $start->getTimestamp() < $previousEnd->getTimestamp() - 120) {
+            return $second;
+        }
+
+        return $start;
+    }
+
+    /**
      * @param string $url
      * @param array<string, string> $headers
+     * @param string|null $body If set, a POST request with this body is sent instead of a GET one
      * @return string
      */
-    protected function getContentFromURL(string $url, array $headers = [], bool $ignoreCache = false, bool $decodeEntities = true): string
+    protected function getContentFromURL(string $url, array $headers = [], bool $ignoreCache = false, bool $decodeEntities = true, ?string $body = null): string
     {
         if (empty($headers['User-Agent'])) {
             $headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_64; rv:95.0) Gecko/20100101 Firefox/95.0';
         }
-        $cache = new ProviderCache(md5($url.json_encode($headers)));
+        $cache = new ProviderCache(md5($url.json_encode($headers).$body));
         if (!$ignoreCache) {
             $content = $cache->getContent();
             if (!empty($content)) {
@@ -145,14 +162,14 @@ abstract class AbstractProvider
         }
 
         try {
-            $response = $this->client->get(
-                $url,
-                [
-                    'headers' => $headers,
-                    'connect_timeout' => 1,
-                    'timeout' => 20
-                ]
-            );
+            $options = [
+                'headers' => $headers,
+                'connect_timeout' => 1,
+                'timeout' => 20
+            ];
+            $response = $body === null
+                ? $this->client->get($url, $options)
+                : $this->client->post($url, $options + ['body' => $body]);
         } catch (ConnectException $e) {
             if ($fp !== false) {
                 flock($fp, LOCK_UN);
