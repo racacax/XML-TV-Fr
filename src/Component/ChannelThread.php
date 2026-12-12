@@ -30,6 +30,8 @@ class ChannelThread
     protected string $date;
     protected bool $isRunning;
     protected bool $hasStarted;
+    /** @var bool A provider was blocked (access denied / token refused) while gathering the current day */
+    protected bool $dateBlocked = false;
 
     public function __construct(ChannelsManager $manager, Generator $generator)
     {
@@ -159,9 +161,20 @@ class ChannelThread
         $cache = $this->generator->getCache();
         flush();
         $providerResult = $this->getProviderResult($providerName, $date);
-        if ($providerResult == 'connection_error' || $providerResult == 'false') {
+        if (in_array($providerResult, ['connection_error', 'false', 'blocked', 'retry'], true)) {
             $this->failedProviders[] = $providerName;
             Logger::addChannelFailedProvider($this->channel, $date, get_class($provider));
+            if ($providerResult == 'blocked' || $providerResult == 'retry') {
+                // Day not reliably gathered: it must be retried if the grab is resumed
+                $this->dateBlocked = true;
+            }
+            if ($providerResult == 'blocked') {
+                $wasBlocked = $this->generator->isProviderBlocked($providerName);
+                $this->generator->recordProviderBlock($providerName);
+                if (!$wasBlocked && $this->generator->isProviderBlocked($providerName)) {
+                    $this->manager->addEvent(Utils::colorize($providerName.' bloqué (access denied)', 'red').($this->generator->isAborting() ? ' - arrêt en cours...' : ' - provider désactivé'));
+                }
+            }
             if ($providerResult == 'connection_error') {
                 self::$connectionErrorProviders[$providerName] = true;
                 $connectivityUrl = $this->generator->getConfigurator()->getConnectivityCheckUrl();
@@ -174,6 +187,7 @@ class ChannelThread
             return ['success' => false];
         } else {
             self::$connectionErrorProviders = [];
+            $this->generator->recordProviderSuccess($providerName);
             [$startTimes, $endTimes] = Utils::getStartAndEndDatesFromXMLString($providerResult);
             $state = $provider->getChannelStateFromTimes($startTimes, $endTimes, $this->generator->getConfigurator());
             /**
@@ -325,6 +339,10 @@ class ChannelThread
         $epgDates = array_diff($epgDates, $this->datesGathered);
         $progress = $total - count($epgDates);
         foreach ($epgDates as $epgDate) {
+            if ($this->generator->isAborting()) {
+                return;
+            }
+            $this->dateBlocked = false;
             $date = $epgDate->getFormattedDate();
             Logger::addChannelEntry($this->channel, $date);
             $progress++;
@@ -349,6 +367,10 @@ class ChannelThread
             }
             $this->datesGathered[] = $epgDate;
             $this->failedProviders = [];
+            if ($result['success'] || (!$this->dateBlocked && !$this->generator->isAborting())) {
+                $this->generator->markDone($this->channel, $date);
+            }
+            // else: not gathered because of a block. It isn't counted as done, so it will be retried on --resume
         }
 
         $this->manager->incrChannelsDone();

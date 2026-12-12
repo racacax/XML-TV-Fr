@@ -6,6 +6,8 @@ namespace racacax\XmlTv\Component;
 
 use DateTimeZone;
 use racacax\XmlTv\Component\Exception\NetworkConnectionException;
+use racacax\XmlTv\Component\Exception\ProviderBlockedException;
+use racacax\XmlTv\Component\Exception\ProviderTokenException;
 use racacax\XmlTv\Component\UI\MultiColumnUI;
 use racacax\XmlTv\Component\UI\ProgressiveUI;
 use racacax\XmlTv\Component\UI\UI;
@@ -61,6 +63,10 @@ class Utils
             $obj = $provider->constructEpg($channelId, $date);
         } catch (NetworkConnectionException $_) {
             return 'connection_error';
+        } catch (ProviderBlockedException $_) {
+            return 'blocked';
+        } catch (ProviderTokenException $_) {
+            return 'retry';
         } catch (Throwable $_) {
             $obj = false;
         }
