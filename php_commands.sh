@@ -1,3 +1,6 @@
+#!/bin/bash
+# Run inside vopono by launch.sh. Extra arguments (ex: --resume --exit-on-block) are given to the export.
+# Exit codes: 2 = MyCanal check failed, 3 = a provider blocked us during the export (resumable), others = failure
 set -e
 php ./check_mycanal.php
-php -d log_errors=1 -d error_log=./php_errors.log manager.php export
+php manager.php export "$@"
