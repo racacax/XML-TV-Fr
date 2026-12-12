@@ -7,10 +7,10 @@
 #   0  success
 #   2  check_mycanal.php failed (IP blocked before starting)  -> new IP, same mode
 #   3  provider blocked during the export (state saved)       -> new IP, relaunch with --resume
-#      (the 10 MyCanal checks are done again before resuming, as check_mycanal.php runs first)
+#      (the MyCanal checks are done again before resuming, as check_mycanal.php runs first)
 #   *  any other failure (ex: exit code 1)                    -> new IP, restart from the beginning
 
-MAX_RETRIES=10
+MAX_RETRIES=20
 MODE=""
 
 for i in $(seq 1 $MAX_RETRIES); do
