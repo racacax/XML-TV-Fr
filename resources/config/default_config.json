@@ -20,6 +20,8 @@
   "priority_orders": {},
   "extra_params": [],
   "guides": [{"channels": ["config/channels.json"], "filename": "xmltv"}],
+  "provider_block_threshold": 3,
+  "exit_on_provider_block": false,
   "nb_threads": 1,
   "ui": "MultiColumnUI"
 }

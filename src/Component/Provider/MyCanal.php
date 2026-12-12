@@ -7,6 +7,8 @@ namespace racacax\XmlTv\Component\Provider;
 use DateTimeImmutable;
 use GuzzleHttp\Client;
 use GuzzleHttp\Promise\Utils;
+use racacax\XmlTv\Component\Exception\ProviderBlockedException;
+use racacax\XmlTv\Component\Exception\ProviderTokenException;
 use racacax\XmlTv\Component\ProviderInterface;
 use racacax\XmlTv\Component\ResourcePath;
 use racacax\XmlTv\ValueObject\Channel;
@@ -92,13 +94,28 @@ class MyCanal extends AbstractProvider implements ProviderInterface
         parent::__construct($client, ResourcePath::getInstance()->getChannelPath('channels_mycanal.json'), $priority ?? 0.7);
     }
 
+    /**
+     * MyCanal is behind a WAF which answers with an "Access Denied" page (HTTP 403) when it dislikes the IP.
+     */
+    public function isBlockedResponse(int $status, string $body): bool
+    {
+        return $status === 403 || stripos($body, 'Access Denied') !== false;
+    }
+
+    /**
+     * @throws ProviderTokenException if the token can't be retrieved. Not counted as a provider block.
+     */
     public function getApiKey()
     {
         if (!isset(self::$apiKey[$this->region])) {
-            $result = $this->getContentFromURL('https://hodor.canalplus.pro/api/v2/mycanal/authenticate.json/android/6.0?appLocation='.$this->region.'&offerZone='.self::$OFFER_ZONES[$this->region], self::$HEADERS, true);
+            try {
+                $result = $this->getContentFromURL('https://hodor.canalplus.pro/api/v2/mycanal/authenticate.json/android/6.0?appLocation='.$this->region.'&offerZone='.self::$OFFER_ZONES[$this->region], self::$HEADERS, true);
+            } catch (ProviderBlockedException $e) {
+                throw new ProviderTokenException('Impossible to retrieve MyCanal API Key (access denied)', 0, $e);
+            }
             $token = @json_decode($result, true)['token'];
             if (empty($token)) {
-                throw new \Exception('Impossible to retrieve MyCanal API Key');
+                throw new ProviderTokenException('Impossible to retrieve MyCanal API Key');
             }
             self::$apiKey[$this->region] = $token;
         }
@@ -151,12 +168,19 @@ class MyCanal extends AbstractProvider implements ProviderInterface
     {
         $count = count($programList);
         $promises = [];
+        $blocked = false;
         foreach ($programList as $index => $program) {
             $percent = round($index * 100 / $count, 2) . ' %';
             $this->setStatus($percent);
             $url = $program['URLPage'];
-            $promises[] = $this->client->requestAsync('GET', $url, ['headers' => self::$HEADERS])->then(function ($response) use (&$programList, $index) {
-                $detail = json_decode($response->getBody()->getContents(), true);
+            $promises[] = $this->client->requestAsync('GET', $url, ['headers' => self::$HEADERS])->then(function ($response) use (&$programList, &$blocked, $index) {
+                $content = $response->getBody()->getContents();
+                if ($this->isBlockedResponse($response->getStatusCode(), $content)) {
+                    $blocked = true;
+
+                    return;
+                }
+                $detail = json_decode($content, true);
                 $programList[$index]['title'] = @$detail['detail']['informations']['title'] ?? $programList[$index]['title'] ?? 'Aucun titre';
                 $programList[$index]['subTitle'] = @$detail['episodes']['contents'][0]['subtitle'] ?? $programList[$index]['subTitle'];
                 $programList[$index]['description'] = @$detail['episodes']['contents'][0]['summary'] ?? @$detail['detail']['informations']['summary'];
@@ -190,6 +214,10 @@ class MyCanal extends AbstractProvider implements ProviderInterface
             Utils::all($promises)->wait();
         } catch (\Throwable $t) {
             ##return false; We allow failures on details
+        }
+        if ($blocked) {
+            // Never keep programs without details because of a block: the whole day will be retried
+            throw new ProviderBlockedException('MyCanal blocked while fetching program details');
         }
     }
 

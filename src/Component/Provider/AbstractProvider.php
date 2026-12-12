@@ -8,6 +8,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ConnectException;
 use racacax\XmlTv\Component\ChannelFactory;
 use racacax\XmlTv\Component\Exception\NetworkConnectionException;
+use racacax\XmlTv\Component\Exception\ProviderBlockedException;
 use racacax\XmlTv\Component\ProviderCache;
 use racacax\XmlTv\Component\Utils;
 use racacax\XmlTv\Configurator;
@@ -213,15 +214,34 @@ abstract class AbstractProvider
 
             return '';
         }
-        $content = $decodeEntities ? html_entity_decode($response->getBody()->getContents(), ENT_QUOTES) : $response->getBody()->getContents();
-        $cache->setContent($content);
+        $status = $response->getStatusCode();
+        $rawContent = $response->getBody()->getContents();
+        $content = $decodeEntities ? html_entity_decode($rawContent, ENT_QUOTES) : $rawContent;
+        $isBlocked = $this->isBlockedResponse($status, $content);
+        // Error pages (403, 429, 5xx...) must never be cached: they would be served again on the next call
+        if (!$isBlocked && $status < 400) {
+            $cache->setContent($content);
+        }
 
         if ($fp !== false) {
             flock($fp, LOCK_UN);
             fclose($fp);
         }
+        if ($isBlocked) {
+            throw new ProviderBlockedException(static::class." blocked (HTTP $status) on $url");
+        }
 
         return $content;
+    }
+
+    /**
+     * Tells if an answer means that the provider refuses to serve us (WAF, "Access Denied" page, etc.).
+     * Providers sensitive to this should override it. A blocked answer throws ProviderBlockedException
+     * from getContentFromURL() and is never cached.
+     */
+    public function isBlockedResponse(int $status, string $body): bool
+    {
+        return false;
     }
 
 
