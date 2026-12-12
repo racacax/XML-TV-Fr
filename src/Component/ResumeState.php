@@ -55,8 +55,9 @@ class ResumeState
 
     /**
      * @param array<string, string[]> $done Dates done by channel
+     * @param array $logData Logs collected so far (Logger::getLogData()), so the logs of a resumed grab are complete
      */
-    public function save(array $done, ?string $blockedProvider = null, ?string $today = null): void
+    public function save(array $done, ?string $blockedProvider = null, ?string $today = null, array $logData = []): void
     {
         @mkdir(dirname($this->path), 0777, true);
         file_put_contents($this->path, json_encode([
@@ -64,7 +65,21 @@ class ResumeState
             'day' => $today ?? self::today(),
             'blocked_provider' => $blockedProvider,
             'done' => $done,
+            'log' => $logData,
         ]));
+    }
+
+    /**
+     * @return array Logs saved with the state (empty if there is no usable state)
+     */
+    public function loadLog(?string $today = null): array
+    {
+        if ($this->load($today) === null) {
+            return [];
+        }
+        $data = json_decode((string) file_get_contents($this->path), true);
+
+        return is_array($data['log'] ?? null) ? $data['log'] : [];
     }
 
     public function clear(): void

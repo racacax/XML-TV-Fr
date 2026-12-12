@@ -67,4 +67,15 @@ class ResumeStateTest extends TestCase
         // Clearing twice is harmless
         $state->clear();
     }
+
+    public function testLogsAreKeptWithTheState(): void
+    {
+        $state = new ResumeState($this->path);
+        $log = ['channels' => ['2026-12-12' => ['TF1.fr' => ['success' => true, 'provider' => 'Orange']]]];
+        $state->save(['TF1.fr' => ['2026-12-12']], 'MyCanal', '2026-12-12', $log);
+
+        $this->assertSame($log, $state->loadLog('2026-12-12'));
+        $this->assertSame([], $state->loadLog('2026-12-13'), 'Logs of another day are ignored');
+        $this->assertSame([], (new ResumeState('var/test/resume/missing.json'))->loadLog());
+    }
 }

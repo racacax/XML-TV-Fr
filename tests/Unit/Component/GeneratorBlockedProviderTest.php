@@ -109,6 +109,27 @@ class GeneratorBlockedProviderTest extends TestCase
         $this->assertSame(['TF1.fr' => ['2026-12-12']], $done);
     }
 
+    public function testResumeKeepsTheLogsOfThePreviousRun(): void
+    {
+        $generator = $this->makeGenerator(true, 1);
+        $generator->setProviders([]);
+        Logger::setChannelSuccessfulProvider('TF1.fr', '2026-12-12', 'Orange');
+        $generator->recordProviderBlock('MyCanal');
+
+        try {
+            $generator->generate();
+        } catch (GenerationAbortedException $_) {
+        }
+
+        // New process: the logger is empty until the grab is resumed
+        Logger::reset();
+        Logger::restoreLogData([]);
+        $resumed = $this->makeGenerator(true, 1);
+        $this->assertTrue($resumed->enableResume());
+
+        $this->assertTrue(Logger::hasChannelSuccessfulProvider('TF1.fr', '2026-12-12'));
+    }
+
     public function testSuccessfulGenerationClearsState(): void
     {
         $generator = $this->makeGenerator(true, 1);

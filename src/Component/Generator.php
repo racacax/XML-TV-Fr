@@ -116,6 +116,7 @@ abstract class Generator
         }
         $this->resuming = true;
         $this->doneDates = $done;
+        Logger::restoreLogData($this->getResumeState()->loadLog());
 
         return true;
     }
@@ -186,7 +187,7 @@ abstract class Generator
         }
         $this->generateEpg();
         if ($this->isAborting()) {
-            $this->getResumeState()->save($this->doneDates, $this->abortProvider);
+            $this->getResumeState()->save($this->doneDates, $this->abortProvider, null, Logger::getLogData());
             Logger::save($this->guides);
 
             throw new GenerationAbortedException($this->abortProvider);
