@@ -3,7 +3,11 @@ $commands = [
     "help" => "Aide à propos du programme",
     "export" => "Générer le XMLTV.\n\tParamètres :
     \t   --skip-generation : Réaliser l'export sans génération (utilise uniquement le cache)
-    \t   --keep-cache: Garde le cache même si expiré",
+    \t   --keep-cache: Garde le cache même si expiré
+    \t   --resume: Reprend une récupération interrompue par un blocage de provider (ignore les chaînes/jours déjà récupérés)
+    \t   --exit-on-block: Arrête le processus (code de sortie 3, état sauvegardé, pas d'export) quand un provider bloque (access denied),
+    \t                   au lieu de le désactiver pour le reste de la récupération (voir exit_on_provider_block)
+    \t   --no-exit-on-block: Force la désactivation du provider bloquant, même si exit_on_provider_block est activé dans la config",
     "fetch-channel" => "Récupérer le programme d'une chaine pour une journée et un provider donné (dans var/cache/).
     
     \tUtilisation:

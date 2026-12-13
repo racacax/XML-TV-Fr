@@ -33,6 +33,19 @@ class Logger
         self::$lastLog = '';
     }
 
+    /**
+     * Collected channel logs, so they can be kept when a grab is resumed in another process (see ResumeState)
+     */
+    public static function getLogData(): array
+    {
+        return self::$logFile;
+    }
+
+    public static function restoreLogData(array $logData): void
+    {
+        self::$logFile = $logData;
+    }
+
     public static function getLastLog(): string
     {
         return self::$lastLog;

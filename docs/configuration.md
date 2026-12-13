@@ -29,6 +29,8 @@
   "ui": "MultiColumnUI",
   "connectivity_check_url": "https://xmltvfr.fr",
   "provider_limits": {"SFR": 5},
+  "provider_block_threshold": 3,
+  "exit_on_provider_block": false,
   "extra_params": {}
 }
 ```
@@ -53,6 +55,8 @@
 | `ui` | chaîne | `"MultiColumnUI"` | Interface terminal : `MultiColumnUI` ou `ProgressiveUI` |
 | `connectivity_check_url` | chaîne\|null | `"https://xmltvfr.fr"` | URL testée pour vérifier la connectivité internet lorsque plusieurs providers échouent consécutivement. `null` pour désactiver. |
 | `provider_limits` | objet | `{"SFR": 5}` | Nombre maximum d'utilisations simultanées par provider (ex: `{"SFR": 5}` autorise 5 chaînes SFR en parallèle). |
+| `provider_block_threshold` | entier | `3` | Nombre de blocages consécutifs (« Access Denied ») d'un provider avant de réagir ([voir détails](#providers-bloquants-provider_block_threshold-et-exit_on_provider_block)). |
+| `exit_on_provider_block` | booléen | `false` | Au seuil de blocages, arrêter le processus (code de sortie 3, reprise possible avec `--resume`) au lieu de désactiver le provider. |
 | `extra_params` | objet | `{}` | Paramètres supplémentaires transmis aux providers (ex: `{"mycanal_enable_details": true}`). |
 
 ## Politique de récupération (`fetch_policies`)
@@ -121,6 +125,17 @@ Mettre à `null` pour désactiver ce comportement :
 ```json
 "connectivity_check_url": null
 ```
+
+## Providers bloquants (`provider_block_threshold` et `exit_on_provider_block`)
+
+Certains providers (ex: MyCanal) refusent de répondre (page « Access Denied », HTTP 403) lorsque l'IP est jugée suspecte. Ces réponses ne sont jamais mises en cache, et le jour concerné n'est jamais enregistré avec des données incomplètes.
+
+Après `provider_block_threshold` blocages consécutifs d'un même provider (un succès remet le compteur à zéro) :
+
+- **Par défaut** : le provider est désactivé pour le reste de la récupération. Les autres providers prennent le relais.
+- **Avec `exit_on_provider_block: true`** (ou `--exit-on-block`) : la récupération s'arrête proprement (code de sortie `3`, **aucun export**) et l'état est sauvegardé dans `var/resume_state.json`. Après avoir par exemple changé d'IP, relancez avec `php manager.php export --resume` : seules les chaînes/jours non récupérés (dont ceux qui ont échoué à cause du blocage) sont traités. L'état n'est valable que pour la journée en cours. Avec Docker, `var/` doit être monté en volume (ex: `-v ./var:/app/var`) pour que le cache EPG et l'état survivent entre deux lancements.
+
+`--no-exit-on-block` force la désactivation du provider, même si `exit_on_provider_block` est activé dans la config.
 
 ## Interface terminal (`ui`)
 

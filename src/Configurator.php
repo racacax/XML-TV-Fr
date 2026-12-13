@@ -49,6 +49,8 @@ class Configurator
     private array $priorityOrders;
 
     private array $providerLimits;
+    private int $providerBlockThreshold;
+    private bool $exitOnProviderBlock;
 
     private array $guides;
 
@@ -77,6 +79,8 @@ class Configurator
      * @param array $priorityOrders Add a custom priority order for a provider globally
      * @param array $providerLimits Max concurrent uses per provider (e.g. ["SFR" => 5])
      * @param array|string[][] $guides list of xmltv to generate
+     * @param int $providerBlockThreshold Consecutive "access denied" from a provider before acting (disabling it, or stopping)
+     * @param bool $exitOnProviderBlock Stop the grab (exit code 3, resumable) instead of disabling the blocking provider
      */
     public function __construct(
         array   $epgDates = [],
@@ -95,7 +99,9 @@ class Configurator
         array   $extraParams = [],
         ?UI   $ui = null,
         ?string $connectivityCheckUrl = 'https://xmltvfr.fr',
-        array   $providerLimits = ['SFR' => 5]
+        array   $providerLimits = ['SFR' => 5],
+        int     $providerBlockThreshold = 3,
+        bool    $exitOnProviderBlock = false
     ) {
         if (isset($timeLimit)) {
             set_time_limit($timeLimit);
@@ -112,6 +118,8 @@ class Configurator
         $this->enableDummy = $enableDummy;
         $this->priorityOrders = $priorityOrders;
         $this->providerLimits = $providerLimits;
+        $this->providerBlockThreshold = max(1, $providerBlockThreshold);
+        $this->exitOnProviderBlock = $exitOnProviderBlock;
         $this->guides = $guides;
         $this->extraParams = $extraParams;
         $this->nbThreads = $nbThreads;
@@ -164,7 +172,9 @@ class Configurator
             $data['extra_params'] ?? [],
             Utils::getUI($data['ui'] ?? 'MultiColumnUI'),
             array_key_exists('connectivity_check_url', $data) ? $data['connectivity_check_url'] : 'https://xmltvfr.fr',
-            $data['provider_limits'] ?? ['SFR' => 5]
+            $data['provider_limits'] ?? ['SFR' => 5],
+            $data['provider_block_threshold'] ?? 3,
+            $data['exit_on_provider_block'] ?? false
         );
     }
 
@@ -285,6 +295,21 @@ class Configurator
     public function getMinEndTime(): int
     {
         return $this->minEndTime;
+    }
+
+    public function getProviderBlockThreshold(): int
+    {
+        return $this->providerBlockThreshold;
+    }
+
+    public function isExitOnProviderBlock(): bool
+    {
+        return $this->exitOnProviderBlock;
+    }
+
+    public function setExitOnProviderBlock(bool $exitOnProviderBlock): void
+    {
+        $this->exitOnProviderBlock = $exitOnProviderBlock;
     }
 
     public function getConnectivityCheckUrl(): ?string

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace racacax\XmlTv\Component;
 
+use racacax\XmlTv\ValueObject\EPGDate;
+
 class ChannelsManager
 {
     private array $channels;
@@ -11,13 +13,16 @@ class ChannelsManager
     private Generator $generator;
     private array $providersUsed;
     private array $providersFailedByChannel;
-    private array $datesGatheredByChannel;
+    private array $datesGatheredByChannel = [];
     private int $channelsCount;
     private int $channelsDone;
     private array $events;
     private array $providerLimits;
 
-    public function __construct(array $channels, Generator $generator, array $providerLimits = ['SFR' => 5])
+    /**
+     * @param array<string, string[]> $datesDone Dates (Y-m-d) already gathered by channel (resumed grab)
+     */
+    public function __construct(array $channels, Generator $generator, array $providerLimits = ['SFR' => 5], array $datesDone = [])
     {
         $this->channelsCount = count($channels);
         $this->channelsDone = 0;
@@ -28,6 +33,27 @@ class ChannelsManager
         $this->providersFailedByChannel = [];
         $this->events = [];
         $this->providerLimits = $providerLimits;
+        $this->datesGatheredByChannel = [];
+        if (!empty($datesDone)) {
+            $this->initDatesGathered($datesDone);
+        }
+    }
+
+    /**
+     * @param array<string, string[]> $datesDone
+     */
+    private function initDatesGathered(array $datesDone): void
+    {
+        $epgDates = $this->generator->getConfigurator()->getEpgDates();
+        foreach ($datesDone as $channel => $dates) {
+            if (!isset($this->channelsInfo[$channel])) {
+                continue;
+            }
+            $this->datesGatheredByChannel[$channel] = array_values(array_filter(
+                $epgDates,
+                fn (EPGDate $epgDate) => in_array($epgDate->getFormattedDate(), $dates, true)
+            ));
+        }
     }
 
     public function addEvent(string $event): void
