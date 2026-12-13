@@ -18,8 +18,8 @@ $provider = new $providerClass($client, null);
 date_default_timezone_set('Europe/Paris');
 try {
     $obj = $provider->constructEpg($channel, $date);
-} catch (\racacax\XmlTv\Component\Exception\ProviderBlockedException $e) {
-    echo Utils::colorize("Provider bloqué (access denied) : ".$e->getMessage(), "red")."\n";
+} catch (\racacax\XmlTv\Component\Exception\ProviderBlockedException | \racacax\XmlTv\Component\Exception\ProviderTokenException $e) {
+    echo Utils::colorize("Provider bloqué : ".$e->getMessage(), "red")."\n";
     exit(3);
 }
 if ($obj === false || $obj->getProgramCount() === 0) {

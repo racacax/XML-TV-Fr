@@ -92,7 +92,7 @@ class ChannelThreadBlockedProviderTest extends TestCase
      * @param array<int, array{success: bool, blocked: bool}> $days
      * @return string[] Days reported as done to the generator
      */
-    private function runDays(array $days, bool $aborting = false): array
+    private function runDays(array $days, bool $aborting = false, ?CacheFile $cache = null, bool $dummy = false): array
     {
         $epgDates = [];
         foreach (array_keys($days) as $i) {
@@ -100,8 +100,9 @@ class ChannelThreadBlockedProviderTest extends TestCase
         }
         $configurator = $this->createMock(Configurator::class);
         $configurator->method('getEpgDates')->willReturn($epgDates);
+        $configurator->method('isEnableDummy')->willReturn($dummy);
         $generator = $this->createMock(Generator::class);
-        $generator->method('getCache')->willReturn($this->createMock(CacheFile::class));
+        $generator->method('getCache')->willReturn($cache ?? $this->createMock(CacheFile::class));
         $generator->method('getConfigurator')->willReturn($configurator);
         $generator->method('getFormatter');
         $generator->method('isAborting')->willReturn($aborting);
@@ -147,5 +148,21 @@ class ChannelThreadBlockedProviderTest extends TestCase
     public function testNothingIsGatheredOnceAborting(): void
     {
         $this->assertSame([], $this->runDays([['success' => true, 'blocked' => false]], true));
+    }
+
+    public function testDummyIsNotCachedWhenTheDayFailedBecauseOfABlock(): void
+    {
+        $cache = $this->createMock(CacheFile::class);
+        $cache->expects($this->never())->method('store');
+
+        $this->runDays([['success' => false, 'blocked' => true]], false, $cache, true);
+    }
+
+    public function testDummyIsCachedWhenTheDayFailedWithoutBlock(): void
+    {
+        $cache = $this->createMock(CacheFile::class);
+        $cache->expects($this->once())->method('store')->with('TF1.fr_2026-12-12.xml');
+
+        $this->runDays([['success' => false, 'blocked' => false]], false, $cache, true);
     }
 }

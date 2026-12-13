@@ -60,13 +60,21 @@ class ResumeState
     public function save(array $done, ?string $blockedProvider = null, ?string $today = null, array $logData = []): void
     {
         @mkdir(dirname($this->path), 0777, true);
-        file_put_contents($this->path, json_encode([
+        $json = json_encode([
             'version' => self::VERSION,
             'day' => $today ?? self::today(),
             'blocked_provider' => $blockedProvider,
             'done' => $done,
             'log' => $logData,
-        ]));
+        ], JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR);
+        if ($json === false) {
+            return;
+        }
+        // atomic write: a crash must not leave a truncated state
+        $tmp = $this->path.'.tmp';
+        if (@file_put_contents($tmp, $json) === false || !@rename($tmp, $this->path)) {
+            @unlink($tmp);
+        }
     }
 
     /**

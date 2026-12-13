@@ -109,7 +109,10 @@ class ProviderBlockedTest extends TestCase
 
         $this->assertTrue($provider->isBlockedResponse(403, ''));
         $this->assertTrue($provider->isBlockedResponse(200, '<HTML><H1>Access Denied</H1></HTML>'));
+        $this->assertTrue($provider->isBlockedResponse(200, '{"message":"Access Denied"}'));
         $this->assertFalse($provider->isBlockedResponse(200, '{"timeSlices":[]}'));
+        $this->assertFalse($provider->isBlockedResponse(200, '{"detail":{"informations":{"title":"Access Denied"}}}'));
+        $this->assertFalse($provider->isBlockedResponse(200, '{"timeSlices":[{"contents":[{"title":"Access Denied"}]}]}'));
         $this->assertFalse($provider->isBlockedResponse(500, 'oops'));
     }
 

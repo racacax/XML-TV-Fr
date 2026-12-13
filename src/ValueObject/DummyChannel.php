@@ -16,7 +16,7 @@ class DummyChannel extends Channel
         for ($i = 0; $i < 12; $i++) {
             $time = strtotime($date) + $i * 2 * 3600;
 
-            $program = new Program($time, $time + 2 * 3600);
+            $program = Program::withTimestamp($time, $time + 2 * 3600);
             $program->addTitle('Aucun programme');
 
             $this->addProgram($program);

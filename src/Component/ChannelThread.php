@@ -172,7 +172,7 @@ class ChannelThread
                 $wasBlocked = $this->generator->isProviderBlocked($providerName);
                 $this->generator->recordProviderBlock($providerName);
                 if (!$wasBlocked && $this->generator->isProviderBlocked($providerName)) {
-                    $this->manager->addEvent(Utils::colorize($providerName.' bloqué (access denied)', 'red').($this->generator->isAborting() ? ' - arrêt en cours...' : ' - provider désactivé'));
+                    $this->manager->addEvent(Utils::colorize($providerName.' bloqué', 'red').($this->generator->isAborting() ? ' - arrêt en cours...' : ' - provider désactivé'));
                 }
             }
             if ($providerResult == 'connection_error') {
@@ -362,7 +362,8 @@ class ChannelThread
             } elseif ($cache->getState($cacheKey)) {
                 $providerName = $cache->getProviderName($cacheKey);
                 Logger::setChannelSuccessfulProvider($this->channel, $date, $providerName.' - Forced', true);
-            } elseif ($this->generator->getConfigurator()->isEnableDummy()) {
+            } elseif ($this->generator->getConfigurator()->isEnableDummy() && !$this->dateBlocked && !$this->generator->isAborting()) {
+                // not stored when blocked: a dummy in cache would be considered valid and never retried on --resume
                 $cache->store($cacheKey, $this->generator->getFormatter()->formatChannel(new DummyChannel($this->channel, $date), null));
             }
             $this->datesGathered[] = $epgDate;

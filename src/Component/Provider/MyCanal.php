@@ -94,12 +94,24 @@ class MyCanal extends AbstractProvider implements ProviderInterface
         parent::__construct($client, ResourcePath::getInstance()->getChannelPath('channels_mycanal.json'), $priority ?? 0.7);
     }
 
+    private const EXPECTED_KEYS = ['timeSlices', 'detail', 'token'];
+
     /**
      * MyCanal is behind a WAF which answers with an "Access Denied" page (HTTP 403) when it dislikes the IP.
      */
     public function isBlockedResponse(int $status, string $body): bool
     {
-        return $status === 403 || stripos($body, 'Access Denied') !== false;
+        if ($status === 403) {
+            return true;
+        }
+        if (stripos($body, 'Access Denied') === false) {
+            return false;
+        }
+        $json = json_decode($body, true);
+
+        // The phrase alone proves nothing (a title or synopsis can contain it): only a body
+        // without any key a real answer carries (grid, details, token) is a block
+        return !is_array($json) || count(array_intersect_key($json, array_flip(self::EXPECTED_KEYS))) === 0;
     }
 
     /**

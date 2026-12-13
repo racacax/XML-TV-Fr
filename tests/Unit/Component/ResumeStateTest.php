@@ -78,4 +78,28 @@ class ResumeStateTest extends TestCase
         $this->assertSame([], $state->loadLog('2026-12-13'), 'Logs of another day are ignored');
         $this->assertSame([], (new ResumeState('var/test/resume/missing.json'))->loadLog());
     }
+
+    public function testInvalidUtf8InLogsDoesNotCorruptTheState(): void
+    {
+        $state = new ResumeState($this->path);
+        $state->save(['TF1.fr' => ['2026-12-12']], 'MyCanal', '2026-12-12', ['title' => "bad \xB1 byte"]);
+
+        $this->assertSame(['TF1.fr' => ['2026-12-12']], $state->load('2026-12-12'));
+        $this->assertFileDoesNotExist($this->path.'.tmp');
+    }
+
+    public function testSaveKeepsPreviousStateWhenItCannotBeWritten(): void
+    {
+        $state = new ResumeState($this->path);
+        $state->save(['TF1.fr' => ['2026-12-12']], null, '2026-12-12');
+        // A directory in place of the temp file makes the write fail
+        mkdir($this->path.'.tmp');
+
+        try {
+            $state->save(['M6.fr' => ['2026-12-12']], null, '2026-12-12');
+            $this->assertSame(['TF1.fr' => ['2026-12-12']], $state->load('2026-12-12'));
+        } finally {
+            rmdir($this->path.'.tmp');
+        }
+    }
 }
