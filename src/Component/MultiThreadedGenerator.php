@@ -17,7 +17,7 @@ class MultiThreadedGenerator extends Generator
     protected function generateChannels(array $threads, ChannelsManager $manager): void
     {
         $threadsStack = array_values($threads);
-        while ($manager->hasRemainingChannels() || Utils::hasOneThreadRunning($threads)) { // Necessary if one channel fails
+        while (($manager->hasRemainingChannels() && !$this->isAborting()) || Utils::hasOneThreadRunning($threads)) { // Necessary if one channel fails
 
             delay(0); // permet d'alterner entre l'affichage et la manipulation des threads
             for ($i = 0; $i < count($threads); $i++) {
@@ -25,7 +25,7 @@ class MultiThreadedGenerator extends Generator
                 unset($threadsStack[0]);
                 $threadsStack[] = $thread;
                 $threadsStack = array_values($threadsStack);
-                if (!$thread->isRunning()) {
+                if (!$thread->isRunning() && !$this->isAborting()) {
                     $channelData = $manager->shiftChannel();
                     if (empty($channelData)) {
                         break;
@@ -45,7 +45,7 @@ class MultiThreadedGenerator extends Generator
             $ui = $this->configurator->getUI();
             $channels = Utils::getAllMergedChannels($this->guides);
             $threads = [];
-            $manager = new ChannelsManager($channels, $this, $this->configurator->getProviderLimits());
+            $manager = new ChannelsManager($channels, $this, $this->configurator->getProviderLimits(), $this->doneDates);
             for ($i = 0; $i < $this->configurator->getNbThreads(); $i++) {
                 $threads[] = new ChannelThread($manager, $this);
             }

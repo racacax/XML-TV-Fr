@@ -102,6 +102,7 @@ Options disponibles :
 ```shell
 php manager.php export --skip-generation  # Exporte sans régénérer l'EPG
 php manager.php export --keep-cache       # Conserve le cache après la génération
+php manager.php export --resume           # Reprend une récupération interrompue par un provider bloquant (voir docs/configuration.md)
 php manager.php fetch-channel <channel-id> <date> <provider> <output_path>
 php manager.php update-default-logos
 php manager.php help
