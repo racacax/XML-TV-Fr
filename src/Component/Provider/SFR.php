@@ -43,6 +43,16 @@ class SFR extends AbstractProvider implements ProviderInterface
         if (!$parsed) {
             $parsed = json_decode($this->fixBrokenJson($string), true);
         }
+        if (!is_array($parsed)) {
+            return null;
+        }
+        // The JSON contains HTML entities (&#34;, &#39;...) inside its strings. They must be decoded
+        // after parsing: decoding the raw body turns &#34; into a bare " and breaks the JSON.
+        array_walk_recursive($parsed, static function (&$value) {
+            if (is_string($value)) {
+                $value = html_entity_decode($value, ENT_QUOTES);
+            }
+        });
 
         return $parsed;
     }
@@ -56,8 +66,8 @@ class SFR extends AbstractProvider implements ProviderInterface
 
         $channelId = $this->getChannelsList()[$channel];
         $selectedDate = new \DateTimeImmutable($date);
-        $contentDayBefore = $this->getContentFromURL($this->generateUrl($channelObj, $selectedDate->modify('-1 day')));
-        $content = $this->getContentFromURL($this->generateUrl($channelObj, $selectedDate));
+        $contentDayBefore = $this->getContentFromURL($this->generateUrl($channelObj, $selectedDate->modify('-1 day')), [], false, false);
+        $content = $this->getContentFromURL($this->generateUrl($channelObj, $selectedDate), [], false, false);
         $jsonDayBefore = $this->parseJSON($contentDayBefore);
         $json = $this->parseJSON($content);
 
