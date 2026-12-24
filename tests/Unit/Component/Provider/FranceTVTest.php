@@ -44,7 +44,10 @@ class FranceTVTest extends TestCase
 
         $this->assertInstanceOf(Channel::class, $channelObj);
         $this->assertSame(
-            ['https://www.france.tv/api/epg/videos/?date=2026-07-14&channel=france-2', 'https://www.france.tv/api/epg/videos/?date=2026-07-15&channel=france-2'],
+            [
+                'https://www.france.tv/api/epg/event/?date=2026-07-14&slug=france-2&channel=france_2',
+                'https://www.france.tv/api/epg/event/?date=2026-07-15&slug=france-2&channel=france_2',
+            ],
             $this->requestedUrls
         );
         // Before the day (21:00), after it (the day after) and the duplicate are ignored
