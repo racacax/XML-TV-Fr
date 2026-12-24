@@ -8754,5 +8754,121 @@
   "CineWestern.fr": {
     "name": "Ciné Western",
     "icon": "https://thumb.canalplus.pro/http/unsafe/640x480/filters:quality(100)/canalplus-cdn.canal-plus.io/p1/channel/170037/canal-ouah/CHN43FB/CINEWESTERN_BLACK_640x480-KPVl?=.png"
+  },
+  "AfroNovelas.af": {
+    "name": "Afro Novelas",
+    "icon": "https://cdn.startimestv.com/static/files/console/c4d731e4-1da1-49e8-95f1-91cd995682bc.png"
+  },
+  "WarnerTVNext.af": {
+    "name": "WARNER TV NEXT",
+    "icon": "https://cdn.startimestv.com/static/files/console/4490f3e7-8788-49db-9f57-55aa97655aa6.jpg"
+  },
+  "TntAfricaEn.af": {
+    "name": "TNT Africa (EN)",
+    "icon": "https://cdn.startimestv.com/static/files/console/51552aa1-c457-4be1-b4ec-2d942857ba3b.png"
+  },
+  "StSwahiliPlus.af": {
+    "name": "ST Swahili Plus",
+    "icon": "https://cdn.startimestv.com/static/files/console/b5f8cd19-58d3-49df-8c6b-62d199e3daf2.jpg"
+  },
+  "BoomerangAfrica.af": {
+    "name": "Boomerang Africa",
+    "icon": "https://cdn.startimestv.com/banner/legacy/c_135924276.png"
+  },
+  "TCM.af": {
+    "name": "TCM",
+    "icon": "https://cdn.startimestv.com/static/image/product/a0ae71da-990c-43e0-9943-3df8bf43be25.png"
+  },
+  "StNovelaFPlus.af": {
+    "name": "ST NOVELA F PLUS",
+    "icon": "https://cdn.startimestv.com/static/image/program/c_-1754742102.png"
+  },
+  "StNovelaE2.af": {
+    "name": "ST NOVELA E 2",
+    "icon": "https://cdn.startimestv.com/static/image/program/c_41075536.png"
+  },
+  "StSportsPremiumHd.af": {
+    "name": "ST SPORTS PREMIUM HD",
+    "icon": "https://cdn.startimestv.com/banner/legacy/c_1487801074.png"
+  },
+  "WarnerTV.af": {
+    "name": "WARNER TV",
+    "icon": "https://cdn.startimestv.com/static/files/console/2f2418b2-9a0e-49a6-900a-3a4375d80e21.jpg"
+  },
+  "TV3Ghana.af": {
+    "name": "TV3 Ghana",
+    "icon": "https://cdn.startimestv.com/static/image/tv3.png"
+  },
+  "SportyTV.af": {
+    "name": "SPORTYTV",
+    "icon": "https://cdn.startimestv.com/static/files/console/cedadab8-d210-4241-8fb9-f661b40afd53.jpg"
+  },
+  "StAmMobi.af": {
+    "name": "ST AM'MOBI",
+    "icon": "https://cdn.startimestv.com/static/files/console/a92f15af-9751-47d2-ab1a-ef214bb36fc9.jpg"
+  },
+  "BlissTV.af": {
+    "name": "Bliss TV",
+    "icon": "https://cdn.startimestv.com/static/files/console/83e0f3c2-1540-4d61-af6d-2aad68b3b373.jpg"
+  },
+  "ItvTanzania.af": {
+    "name": "ITV Tanzania",
+    "icon": "https://cdn.startimestv.com/banner/legacy/c_-2020464036.png"
+  },
+  "RemboPlus.af": {
+    "name": "REMBO PLUS",
+    "icon": "https://cdn.startimestv.com/static/files/console/41d2cffa-00cd-45a2-babe-74f5bf4fd93b.jpg"
+  },
+  "RemboTV.af": {
+    "name": "REMBO TV",
+    "icon": "https://cdn.startimestv.com/static/files/console/365359b0-6d9e-4bb8-9d8f-a5e3c0c3abd9.jpg"
+  },
+  "MamboTV.af": {
+    "name": "MAMBO TV",
+    "icon": "https://cdn.startimestv.com/static/files/console/79df7c84-a8e0-4146-b1a0-0ddbba125881.jpg"
+  },
+  "StNovelaP.af": {
+    "name": "ST NOVELA P",
+    "icon": "https://cdn.startimestv.com/static/image/product/c042d9a8-dd5f-4b88-89ec-8ded06218490.jpg"
+  },
+  "CanalPanda.af": {
+    "name": "CANAL PANDA",
+    "icon": "https://cdn.startimestv.com/static/files/console/8d47b6ae-47b2-4d00-acc6-8d611e012360.jpg"
+  },
+  "DisneyChannelPT.af": {
+    "name": "Disney Channel (PT)",
+    "icon": "https://cdn.startimestv.com/banner/legacy/c_2091530207.png"
+  },
+  "DisneyJuniorPT.af": {
+    "name": "Disney Junior (PT)",
+    "icon": "https://cdn.startimestv.com/banner/legacy/c_-88088969.png"
+  },
+  "AfroMusic.af": {
+    "name": "AFRO MUSIC",
+    "icon": "https://cdn.startimestv.com/banner/legacy/c_-815729839.png"
+  },
+  "AmcP.af": {
+    "name": "AMC P",
+    "icon": "https://cdn.startimestv.com/static/files/console/e7d3e699-d231-4295-835f-6c9c1f87ac36.jpg"
+  },
+  "StarChannelPT.af": {
+    "name": "Star Channel (PT)",
+    "icon": "https://cdn.startimestv.com/static/files/console/77cc311a-0a0d-4aea-aafd-aa3fb866a821.jpg"
+  },
+  "NgcP.af": {
+    "name": "NGC P",
+    "icon": "https://cdn.startimestv.com/static/files/console/90e05201-856d-4079-b2a4-257ba69097ce.png"
+  },
+  "GanzaTV.af": {
+    "name": "GANZA TV",
+    "icon": "https://cdn.startimestv.com/static/files/console/01ddc480-7bb2-477c-bdc7-508ab9580509.jpg"
+  },
+  "MakulaTV.af": {
+    "name": "MAKULA TV",
+    "icon": "https://cdn.startimestv.com/static/files/console/075e0715-e840-49e3-8e59-647f0020fc75.jpg"
+  },
+  "MakulaKika.af": {
+    "name": "Makula Kika",
+    "icon": "https://cdn.startimestv.com/static/files/console/3a85eee3-0a0d-4a4a-b371-e4f4584b862d.jpg"
   }
 }
