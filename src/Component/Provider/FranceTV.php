@@ -11,7 +11,7 @@ use racacax\XmlTv\ValueObject\Channel;
 use racacax\XmlTv\ValueObject\Program;
 
 /*
- * france.tv TV guide (https://www.france.tv/api/epg/videos/?date=YYYY-MM-DD&channel=...).
+ * france.tv TV guide (https://www.france.tv/api/epg/event/?date=YYYY-MM-DD&slug=...&channel=...), used by https://www.france.tv/chaines/.
  *
  * The guide is made of the videos of a channel (replays and live) and not of its schedule. It is less accurate than
  * the guides of the operators: start times are the ones of the video, some programs are missing or overlap and there
@@ -20,12 +20,11 @@ use racacax\XmlTv\ValueObject\Program;
  *  - the generic titles ("Émission du dimanche 25 octobre 2026") are replaced by the name of the show, found in
  *    the url of the video or in the tracking data, where it is only available as a slug (without accents)
  *
- * The page of a day (?date=D) lists the videos broadcast from 05:00 on that day to 05:00 on the next one: the pages of the
- * day before and of the day are needed to get the whole day (Paris time, dates come with their offset).
+ * The pages of the day before and of the day are requested to get the whole day (Paris time, dates come with their offset).
  */
 class FranceTV extends AbstractProvider implements ProviderInterface
 {
-    private const API_URL = 'https://www.france.tv/api/epg/videos/?date=%s&channel=%s';
+    private const API_URL = 'https://www.france.tv/api/epg/event/?date=%s&slug=%s&channel=%s';
     private const GENERIC_TITLE = '/^(émission|edition|édition|épisode|episode)\b/iu';
 
     public function __construct(Client $client, ?float $priority = null)
@@ -40,7 +39,7 @@ class FranceTV extends AbstractProvider implements ProviderInterface
             return false;
         }
 
-        $videos = $this->getVideos((string) $this->channelsList[$channel], $date);
+        $videos = $this->getVideos($this->channelsList[$channel], $date);
         [$minDate, $maxDate] = $this->getMinMaxDate($date);
         foreach ($videos as $index => $video) {
             $start = $video['start'];
@@ -66,14 +65,15 @@ class FranceTV extends AbstractProvider implements ProviderInterface
     }
 
     /**
+     * @param array{slug: string, channel: string} $apiChannel Slug of the page of the channel and name of its flux
      * @return array<int, array{start: \DateTimeImmutable, duration: \DateInterval, content: array, tracking: array}> Videos of the day before and of the day, sorted by start, without duplicates
      */
-    private function getVideos(string $apiChannel, string $date): array
+    private function getVideos(array $apiChannel, string $date): array
     {
         $videos = [];
         $dayBefore = (new \DateTimeImmutable($date))->modify('-1 day')->format('Y-m-d');
         foreach ([$dayBefore, $date] as $day) {
-            $items = json_decode($this->getContentFromURL(sprintf(self::API_URL, $day, $apiChannel), [], false, false), true);
+            $items = json_decode($this->getContentFromURL(sprintf(self::API_URL, $day, $apiChannel['slug'], $apiChannel['channel']), [], false, false), true);
             foreach (is_array($items) ? $items : [] as $item) {
                 $content = $item['content'] ?? [];
                 if (empty($content['isoDate']) || empty($content['isoDuration'])) {

@@ -155,6 +155,8 @@ class MyCanal extends AbstractProvider implements ProviderInterface
             if (count($programsSummary) == 0) {
                 return $programList;
             }
+            // Some channels have programs out of order, end times are deduced from the next start
+            usort($programsSummary, fn (array $a, array $b) => $a['startTime'] <=> $b['startTime']);
             foreach ($programsSummary as $program) {
                 $startTime = new DateTimeImmutable('@'.($program['startTime'] / 1000));
                 if ($lastIndex >= 0) {

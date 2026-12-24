@@ -2,8 +2,11 @@
 
 namespace racacax\XmlTvTest\Unit\Component\Provider;
 
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use racacax\XmlTv\Component\Provider\MyCanal;
+use racacax\XmlTv\Component\ProviderCache;
 
 class MyCanalTest extends TestCase
 {
@@ -35,6 +38,45 @@ class MyCanalTest extends TestCase
             ['Un scénariste', 'writer'],
             ['Un auteur', 'writer'],
         ], $credits);
+    }
+
+    public function testProgramsOutOfOrderAreSorted(): void
+    {
+        ProviderCache::clearCache();
+        $item = fn (string $title, string $start) => [
+            'title' => $title,
+            'startTime' => strtotime($start) * 1000,
+            'onClick' => ['URLPage' => 'https://example.com'],
+        ];
+        $days = [
+            [$item('Day before', '2026-01-14T12:00:00Z')],
+            [
+                $item('First', '2026-01-15T20:00:00Z'),
+                $item('Third', '2026-01-15T22:00:00Z'),
+                $item('Second', '2026-01-15T21:00:00Z'),
+            ],
+            [$item('Next day', '2026-01-16T05:00:00Z')],
+        ];
+        $client = $this->createMock(Client::class);
+        $client->method('get')->willReturnCallback(function (string $url) use (&$days) {
+            if (str_contains($url, 'authenticate')) {
+                return new Response(200, [], json_encode(['token' => 'token']));
+            }
+            $contents = array_shift($days) ?? [];
+
+            return new Response(200, [], json_encode(['timeSlices' => [['contents' => $contents]]]));
+        });
+        $provider = new MyCanal($client, null, ['mycanal_enable_details' => false]);
+
+        $channel = $provider->constructEPG('ZeeMagic.af', '2026-01-15');
+        ProviderCache::clearCache();
+
+        $this->assertNotFalse($channel);
+        $programs = $channel->getPrograms();
+        $this->assertCount(3, $programs);
+        $this->assertEquals(strtotime('2026-01-15T21:00:00Z'), $programs[0]->getEnd()->getTimestamp());
+        $this->assertEquals(strtotime('2026-01-15T22:00:00Z'), $programs[1]->getEnd()->getTimestamp());
+        $this->assertEquals(strtotime('2026-01-16T05:00:00Z'), $programs[2]->getEnd()->getTimestamp());
     }
 
     public function testNoPeople(): void

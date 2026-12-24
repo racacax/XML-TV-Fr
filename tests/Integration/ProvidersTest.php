@@ -53,7 +53,8 @@ class ProvidersTest extends TestCase
     private static array $TESTED_PROVIDERS_CHANNELS = [
         [VirginPlus::class, ['channels' => ['CBFT.ca']]],
         [Cogeco::class, ['channels' => ['CBFT.ca']]],
-        [Bouygues::class, ['channels' => ['TF1.fr']]],
+        // The beginning of the current day is not available
+        [Bouygues::class, ['channels' => ['TF1.fr'], 'date' => '+1 day']],
         [ICIRadioCanadaTele::class, ['channels' => ['CBAFT.ca']]],
         [MyCanal::class, ['channels' => ['TF1.fr']]],
         [NouvelObs::class, ['channels' => ['TF1.fr']]],
@@ -124,7 +125,7 @@ class ProvidersTest extends TestCase
         $count = 0;
         foreach ($channels as $channelCode) {
             $count++;
-            $channelObj = $provider->constructEPG($channelCode, date('Y-m-d'));
+            $channelObj = $provider->constructEPG($channelCode, date('Y-m-d', strtotime($data['date'] ?? 'now')));
             if (false !== $channelObj) {
                 if ($channelObj->getProgramCount() > 0) {
                     break;
