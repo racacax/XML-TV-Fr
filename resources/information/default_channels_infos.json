@@ -4933,7 +4933,7 @@
     "icon": "http://cdn.startimestv.com/banner/legacy/c_1431737332.png"
   },
   "MirabelleTV.fr": {
-    "name": "VIA Mirabelle",
+    "name": "Moselle TV",
     "icon": "https://static-cdn.tv.sfr.net/data/logos/tv_services/VIA_Mirabelle_color.png"
   },
   "Mishapi.af": {
@@ -7589,7 +7589,7 @@
   },
   "TVMEstParisien.fr": {
     "icon": "https://static-cdn.tv.sfr.net/data/logos/tv_services/TELE_VISION_MONTREUIL_color.png",
-    "name": "TELE-VISION MONTREUIL"
+    "name": "vià93"
   },
   "TVMauritanie.af": {
     "name": "TV Mauritanie",
@@ -7660,7 +7660,7 @@
     "icon": "https://thumb.canalplus.pro/http/unsafe/640x480/filters:quality(100)/canalplus-cdn.canal-plus.io/p1/channel/180272/canal-ouah/CHN43FB/TVT_myCANAL_640x480?=.png"
   },
   "TVTours.fr": {
-    "name": "TV Tours",
+    "name": "Val de Loire TV",
     "icon": "https://www.programme-tv.net/imgre/fit/~2~channel~069614a025efebd6.png/480x480/quality/100/tv-tours.png"
   },
   "TVVendee.fr": {
@@ -7752,7 +7752,7 @@
     "name": "TELEGOHELLE"
   },
   "TeleGrenobleIsere.fr": {
-    "name": "Télé Grenoble",
+    "name": "TG+",
     "icon": "https://www.programme-tv.net/imgre/fit/~2~channel~a9c6360b76772dd2.png/480x480/quality/100/tele-grenoble-isere.png"
   },
   "TeleKreol.frdrom": {
@@ -7940,7 +7940,7 @@
     "icon": "http://cdn.startimestv.com/static/files/console/22d71cdd-b59d-4f2f-88d7-c8b70bca2119.jpg"
   },
   "TopSanteTV.fr": {
-    "name": "Top Santé TV",
+    "name": "Doctissimo TV",
     "icon": "https://freebox.cdn.scw.iliad.fr/large_top_sante_ea66c2d6c5.jpg"
   },
   "TouteHistoire.fr": {
@@ -8870,5 +8870,9 @@
   "MakulaKika.af": {
     "name": "Makula Kika",
     "icon": "https://cdn.startimestv.com/static/files/console/3a85eee3-0a0d-4a4a-b371-e4f4584b862d.jpg"
+  },
+  "LEspritSorcier.fr": {
+    "name": "VASCO",
+    "icon": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/vasco-100x100.png"
   }
 }

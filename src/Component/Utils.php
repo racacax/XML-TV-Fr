@@ -357,7 +357,11 @@ class Utils
      */
     public static function slugify(string $string): string
     {
-        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $string)));
+        // Like the websites: accents are removed from the letters, "+" and apostrophes disappear
+        $string = transliterator_transliterate('Any-Latin; Latin-ASCII', $string) ?: $string;
+        $string = str_replace(['+', "'"], '', $string);
+
+        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $string), '- '));
     }
 
     /**

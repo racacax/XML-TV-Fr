@@ -31,7 +31,6 @@
   "CanalPlusCinema.fr": 33,
   "LaChaineParlementaire.fr": 234,
   "BFMTV.fr": 481,
-  "CanalPlusSeries.fr": 1563,
   "AB1.fr": 5,
   "CNews.fr": 226,
   "CStar.fr": 458,
@@ -65,7 +64,6 @@
   "TV5MondeEurope.fr": 232,
   "Animaux.fr": 12,
   "Eurosport1.fr": 76,
-  "MCM.fr": 121,
   "VOOSportWorld1.be": 413,
   "beINSPORTS1.fr": 1290,
   "BFMBusiness.fr": 1073,
@@ -89,7 +87,6 @@
   "CinePlusFamiz.fr": 401,
   "Equidia.fr": 64,
   "Eurosport2.fr": 439,
-  "RMCSportUHD.fr": 2029,
   "CinePlusClub.fr": 285,
   "InfosportPlus.fr": 94,
   "Boomerang.fr": 321,
@@ -170,5 +167,13 @@
   "ETB2.es": 72,
   "APlus.af": 2049,
   "T18.fr": 4139,
-  "NOVO19.fr": 4138
+  "NOVO19.fr": 4138,
+  "CanalPlusDocs.fr": 3347,
+  "CanalPlusGrandEcran.fr": 3349,
+  "CanalPlusFoot.fr": 3501,
+  "CanalPlusSport360.fr": 3504,
+  "NouvelleCaledonie.fr": 240,
+  "Reunion1.fr": 245,
+  "CanalPlusKIDS.fr": 3348,
+  "Polynesie1.fr": 459
 }
