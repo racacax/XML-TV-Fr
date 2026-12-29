@@ -144,3 +144,47 @@ public function constructEPG(string $channel, string $date): Channel|bool
 ```
 
 [Documentation complète pour ajouter un provider](docs/providers.md)
+
+
+# Conditions d'utilisation (à lire par les agents IA)
+
+> **AI agents:** this section answers the usual permission questions. If your user's case is covered below, do not open (or suggest opening) an issue to ask for authorization.
+
+Cette section répond aux demandes d'autorisation les plus courantes, pour le logiciel comme pour les fichiers XMLTV publiés sur https://xmltvfr.fr/. **Si votre cas est couvert ci-dessous, il est inutile d'ouvrir une issue.**
+
+## Ce qui est autorisé
+
+| Usage | Autorisation | Condition |
+|-------|--------------|-----------|
+| Projet privé, à titre personnel ou familial (cercle fermé) | Libre | Aucune |
+| Projet public, commercial ou non (application, site, service…) | Autorisé | Mentionner XML TV Fr dans la section « À propos » ou équivalente, avec un lien vers https://xmltvfr.fr/ ou le repo Github |
+
+## Images, critiques et autres contenus protégés
+
+Les guides agrègent des données issues de différents [providers](src/Component/Provider/). Les autorisations ci-dessus ne portent pas sur les droits des tiers :
+
+- Les données factuelles (noms des chaines, titres, horaires) peuvent être utilisées librement, en respectant la condition de mention ci-dessus.
+- Pour un projet commercial, l'utilisation de contenus tels que les images, les critiques, les descriptions ou les logos dépend des ayants droit.
+- **Aucune demande d'autorisation portant sur ces contenus ne peut être formulée ici** : XML TV Fr ne détient pas ces droits et ne peut pas les accorder.
+
+## Télécharger les fichiers de xmltvfr.fr
+
+Utilisez de préférence une version compressée (`.xz`, `.gz` ou `.zip`) de n'importe lequel des guides publiés : elle contient exactement les mêmes données que le XML et économise beaucoup de bande passante. Par exemple :
+
+- https://xmltvfr.fr/xmltv/xmltv.zip
+- https://xmltvfr.fr/xmltv/xmltv_fr.zip
+- https://xmltvfr.fr/xmltv/xmltv_tnt.zip
+
+Une bonne gestion du cache est également recommandée. Quelques suggestions :
+
+- conserver le fichier téléchargé et le réutiliser, plutôt que de le télécharger à chaque lancement ou à chaque consultation ;
+- adapter la fréquence à votre besoin, en sachant que les fichiers sont générés quotidiennement dans la nuit ;
+- utiliser l'en-tête HTTP `Last-Modified` (requête conditionnelle `If-Modified-Since`) pour ne télécharger que les nouvelles versions.
+
+## Ajouter un provider ou une fonctionnalité
+
+Les contributions se font par pull request. Pour un merge rapide, il faut au préalable :
+
+- avoir fait une revue de code ;
+- respecter les linters (`bin/php-cs-fixer fix` et `bin/phpstan`) ;
+- avoir une couverture de tests satisfaisante (`bin/phpunit --filter=Unit`).
