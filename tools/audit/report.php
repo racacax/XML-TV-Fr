@@ -141,6 +141,11 @@ foreach ($listings as $provider => $listing) {
     }
 }
 
+if (!$rows) {
+    fwrite(STDERR, "Nothing to report: run collect.php or lists.php first\n");
+    exit(1);
+}
+
 $csv = fopen(ROOT . '/var/audit/channels.csv', 'w');
 fputcsv($csv, array_keys($rows[0]), ';', '"', '');
 foreach ($rows as $row) {

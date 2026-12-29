@@ -119,4 +119,7 @@ foreach ($candidates as $i => [$channel, $provider]) {
     $distinct = count(array_unique(array_column($own, 1)));
     $results[] = ['channel' => $channel, 'provider' => $provider, 'programs' => count($own), 'distinctTitles' => $distinct, 'compared' => $compared];
 }
+if (!is_dir(__DIR__ . '/../../var/audit')) {
+    mkdir(__DIR__ . '/../../var/audit', 0777, true);
+}
 file_put_contents(__DIR__ . '/../../var/audit/compare.json', json_encode($results, JSON_PRETTY_PRINT));

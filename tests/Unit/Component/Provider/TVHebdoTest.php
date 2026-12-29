@@ -89,6 +89,41 @@ class TVHebdoTest extends TestCase
         $this->assertSame(['202601150400', '202601150630', '202601151100', '202601151200'], $starts[1]);
     }
 
+    public function testRepeatedHourStaysOnTheSameDay(): void
+    {
+        $client = $this->createMock(Client::class);
+        $client->method('get')->willReturnCallback(function (string $url) {
+            $rows = '';
+            // The clocks go back at 02:00 in Montreal on the 1st of November 2026
+            $times = basename($url) === '2026-11-01' ? ['00:30', '01:00', '01:30', '01:00', '01:30', '02:00'] : [];
+            foreach ($times as $time) {
+                $rows .= "<tr><td class=\"heure\">$time</td><td class=\"titre\"><a href=\"/x\">$time</a></td></tr>";
+            }
+
+            return new Response(200, [], "Mes<br>alertes courriel<table>$rows</table>");
+        });
+
+        $provider = new TVHebdo($client, null, ['tvhebdo_enable_details' => false]);
+        $programs = $provider->constructEPG(array_key_first($this->channels()), '2026-11-01')->getPrograms();
+
+        preg_match_all('#start="(\d{12})#', implode('', array_map(fn ($p) => $p->asXML(), $programs)), $starts);
+        // Paris time: the clocks of Paris already changed the week before
+        $this->assertSame(
+            ['202611010530', '202611010600', '202611010630', '202611010700', '202611010730', '202611010800'],
+            $starts[1]
+        );
+    }
+
+    public function testNoProgram(): void
+    {
+        $client = $this->createMock(Client::class);
+        $client->method('get')->willReturn(new Response(200, [], 'Accès refusé'));
+
+        $provider = new TVHebdo($client);
+
+        $this->assertFalse($provider->constructEPG(array_key_first($this->channels()), '2026-01-15'));
+    }
+
     private function channels(): array
     {
         return json_decode(file_get_contents(__DIR__.'/../../../../resources/channel_config/channels_tvhebdo.json'), true);

@@ -169,6 +169,9 @@ foreach (array_slice($argv, 1) ?: $presence as $provider) {
         }
     }
     ksort($channels);
+    if (!is_dir(ROOT . '/var/audit/listings')) {
+        mkdir(ROOT . '/var/audit/listings', 0777, true);
+    }
     file_put_contents(
         ROOT . "/var/audit/listings/$provider.json",
         json_encode(['date' => date('c'), 'hasList' => $list !== [], 'channels' => $channels], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)

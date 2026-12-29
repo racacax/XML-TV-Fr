@@ -66,11 +66,17 @@ class TVHebdo extends AbstractProvider implements ProviderInterface
             $day = $dateObj->modify('-1 day');
         }
         $data = [];
+        $startDate = null;
         for ($i = 0; $i < count($titlesAndUrls[1]); $i++) {
-            if ($i > 0 && $time[1][$i] < $time[1][$i - 1]) {
+            // The time goes back by more than an hour when the date changes (it goes back by less when the clocks change)
+            if ($i > 0 && strtotime($time[1][$i]) < strtotime($time[1][$i - 1]) - 3600) {
                 $day = $day->modify('+1 day');
             }
-            $startDate = new \DateTimeImmutable($day->format('Y-m-d').' '.$time[1][$i], $this->timezone);
+            // A time which doesn't move forward during the repeated hour is its second occurrence
+            $startDate = $this->resolveRepeatedHour(
+                new \DateTimeImmutable($day->format('Y-m-d').' '.$time[1][$i], $this->timezone),
+                $startDate?->setTimestamp($startDate->getTimestamp() + 180)
+            );
             $data[] = ['startDate' => $startDate, 'title' => $titlesAndUrls[2][$i], 'url' => $titlesAndUrls[1][$i]];
         }
 
@@ -189,6 +195,9 @@ class TVHebdo extends AbstractProvider implements ProviderInterface
             return false;
         }
         $programsWithDetailUrl = $this->fetchPrograms($channelObj, $date);
+        if ($channelObj->getProgramCount() === 0) {
+            return false;
+        }
         if ($this->enableDetails) {
             $this->fillDetails($programsWithDetailUrl);
         }

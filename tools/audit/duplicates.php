@@ -23,6 +23,9 @@ const SUFFIXES = '/\.(fr|be|ch|frdrom)$/';
 const ORDER = ['orange', 'bouygues', 'sfr', 'mycanal', 'telerama', 'teleboy', 'proximus', 'oqee', 'playtv', 'srgssr',
     'teleloisirs', 'nouvelobs', 'francetv', '6play', 'sudinfo', 'ouestfrance', 'letelegramme', 'tele7jours', 'telecablesat'];
 const OUTPUT = __DIR__ . '/../../var/audit/';
+if (!is_dir(OUTPUT)) {
+    mkdir(OUTPUT, 0777, true);
+}
 
 function normalize(string $title): string
 {

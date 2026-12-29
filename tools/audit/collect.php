@@ -252,16 +252,23 @@ function collectMyCanal(): array
         }
         foreach (array_unique(array_merge(array_map('strval', array_keys($listed)), $ids)) as $id) {
             $programs = null;
+            $failed = false;
             foreach (DAYS as $offset) {
                 $day = request("$api/channels/$token/$id/broadcasts/day/$offset", $headers);
                 usleep(100000);
                 if ($day === null) {
+                    $failed = true;
+
                     continue;
                 }
                 $programs = array_sum(array_map(fn ($s) => count($s['contents'] ?? []), $day['timeSlices'] ?? []));
                 if ($programs > 0) {
                     break;
                 }
+            }
+            // A day which failed may have had programs
+            if ($failed && $programs === 0) {
+                $programs = null;
             }
             $channels["$region:$id"] = entry($listed[$id] ?? null, isset($listed[$id]), $programs);
         }

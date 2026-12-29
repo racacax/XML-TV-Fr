@@ -39,6 +39,9 @@ foreach (['mycanal', 'telerama', 'teleloisirs', 'tele7jours', 'sudinfo', 'teleca
 }
 $channels = array_keys(json_decode(file_get_contents(ResourcePath::getInstance()->getChannelPath("channels_$provider.json")), true));
 $output = __DIR__ . "/../../var/audit/presence/$provider.json";
+if (!is_dir(dirname($output))) {
+    mkdir(dirname($output), 0777, true);
+}
 ProviderCache::clearCache();
 $instance = new $class(new GuzzleHttp\Client(['timeout' => 60]), null, $params);
 $delay = (float) ($argv[2] ?? 0);
