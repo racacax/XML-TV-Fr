@@ -20,8 +20,10 @@ class Cogeco extends AbstractProvider implements ProviderInterface
     protected static string $COOKIE_VALUE = '823D'; // for Toronto Postal Code
     protected static array $CATEGORIES_BY_CSS = ['tvm_td_grd_s' => 'Sport', 'tvm_td_grd_r' => 'Télé-Réalité', 'tvm_td_grd_m' => 'Cinéma']; // Color codes for these categories
     protected static array $CATEGORIES_IN_TITLE = ['Cinéma']; // Some titles are only present in subtitles and has the category as a title
-    public function __construct(Client $client, ?float $priority = null)
+    public function __construct(Client $client, ?float $priority = null, array $extraParam = [])
     {
+        // The website answers "429 Too Many Requests" when requests are sent too fast
+        $this->minRequestInterval = (float) ($extraParam['cogeco_request_interval'] ?? 0.5);
         parent::__construct($client, ResourcePath::getInstance()->getChannelPath('channels_cogeco.json'), $priority ?? 0.61);
     }
 

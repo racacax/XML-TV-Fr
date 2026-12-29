@@ -71,10 +71,6 @@
     "id": 1096,
     "region": "fr"
   },
-  "TLC.fr": {
-    "id": 1097,
-    "region": "fr"
-  },
   "DiscoveryScience.fr": {
     "id": 1097,
     "region": "fr"
@@ -275,10 +271,6 @@
     "id": 554,
     "region": "fr"
   },
-  "MCM.fr": {
-    "id": 556,
-    "region": "fr"
-  },
   "RFMTV.fr": {
     "id": 557,
     "region": "fr"
@@ -445,11 +437,11 @@
   },
   "Canal9.fr": {
     "id": 768,
-    "region": "fr"
+    "region": "ch"
   },
   "TraceLatina.fr": {
     "id": 784,
-    "region": "fr"
+    "region": "ch"
   },
   "ComedyCentral.fr": {
     "id": 806,
@@ -673,7 +665,7 @@
   },
   "3SAT.de": {
     "id": 780,
-    "region": "fr"
+    "region": "ch"
   },
   "ARD.de": {
     "id": 781,
@@ -685,7 +677,7 @@
   },
   "ORF1.at": {
     "id": 783,
-    "region": "fr"
+    "region": "ch"
   },
   "EvenementsSports4KUHDAlt.fr": {
     "id": 872,
@@ -743,16 +735,8 @@
     "id": 398,
     "region": "fr"
   },
-  "TPMP.fr": {
-    "id": 450,
-    "region": "fr"
-  },
   "CNews.fr": {
     "id": 480,
-    "region": "fr"
-  },
-  "CanalPlusSeries.fr": {
-    "id": 481,
     "region": "fr"
   },
   "CinePlusClassic.fr": {
@@ -803,26 +787,6 @@
     "id": 1074,
     "region": "fr"
   },
-  "DAZN.fr": {
-    "id": 1077,
-    "region": "fr"
-  },
-  "DAZN2.fr": {
-    "id": 1155,
-    "region": "fr"
-  },
-  "DAZN3.fr": {
-    "id": 1156,
-    "region": "fr"
-  },
-  "DAZN4.fr": {
-    "id": 1157,
-    "region": "fr"
-  },
-  "DAZN5.fr": {
-    "id": 1158,
-    "region": "fr"
-  },
   "RTSUn.ch": {
     "id": 770,
     "region": "ch"
@@ -841,10 +805,6 @@
   },
   "LemanBleu.ch": {
     "id": 774,
-    "region": "ch"
-  },
-  "TeleBielingue.ch": {
-    "id": 775,
     "region": "ch"
   },
   "RSI1.ch": {
@@ -901,10 +861,6 @@
   },
   "CinePlusFrisson.ch": {
     "id": 830,
-    "region": "ch"
-  },
-  "TPMP.ch": {
-    "id": 831,
     "region": "ch"
   },
   "CanalPlusSport.ch": {
@@ -2019,10 +1975,6 @@
     "id": 160008,
     "region": "mg"
   },
-  "Wsport.frdrom": {
-    "id": 160009,
-    "region": "mg"
-  },
   "Mbc4.frdrom": {
     "id": 160010,
     "region": "mg"
@@ -2077,10 +2029,6 @@
   },
   "ComediePlus.frdrom": {
     "id": 160033,
-    "region": "mg"
-  },
-  "DisneyChannel.frdrom": {
-    "id": 160035,
     "region": "mg"
   },
   "E!Entertainment.frdrom": {
@@ -2157,10 +2105,6 @@
   },
   "PlanetePlusAventure.frdrom": {
     "id": 160073,
-    "region": "mg"
-  },
-  "DisneyJunior.frdrom": {
-    "id": 160075,
     "region": "mg"
   },
   "Rtl9.frdrom": {
@@ -2255,10 +2199,6 @@
     "id": 160142,
     "region": "mg"
   },
-  "NationalGeographicHd.frdrom": {
-    "id": 160145,
-    "region": "mg"
-  },
   "Gulli.frdrom": {
     "id": 160146,
     "region": "mg"
@@ -2331,10 +2271,6 @@
     "id": 160218,
     "region": "mg"
   },
-  "NatGeoWild.frdrom": {
-    "id": 160223,
-    "region": "mg"
-  },
   "Nickelodeon.frdrom": {
     "id": 160224,
     "region": "mg"
@@ -2375,16 +2311,8 @@
     "id": 160309,
     "region": "mg"
   },
-  "CanalPlusSeries.frdrom": {
-    "id": 160312,
-    "region": "mg"
-  },
   "CinePlusClassic.frdrom": {
     "id": 160328,
-    "region": "mg"
-  },
-  "MaTV.frdrom": {
-    "id": 160329,
     "region": "mg"
   },
   "TVPlus.frdrom": {
@@ -2467,10 +2395,6 @@
     "id": 160560,
     "region": "mg"
   },
-  "Colmax.frdrom": {
-    "id": 160564,
-    "region": "mg"
-  },
   "Automoto.frdrom": {
     "id": 160565,
     "region": "mg"
@@ -2485,10 +2409,6 @@
   },
   "Tf1SeriesFilms.frdrom": {
     "id": 160613,
-    "region": "mg"
-  },
-  "Wataaa.frdrom": {
-    "id": 160614,
     "region": "mg"
   },
   "6ter.frdrom": {
@@ -2575,10 +2495,6 @@
     "id": 160980,
     "region": "mg"
   },
-  "Travelxp.frdrom": {
-    "id": 160996,
-    "region": "mg"
-  },
   "ChevalTV.frdrom": {
     "id": 160997,
     "region": "mg"
@@ -2589,10 +2505,6 @@
   },
   "RmcDecouverte.frdrom": {
     "id": 160999,
-    "region": "mg"
-  },
-  "TestDrom.frdrom": {
-    "id": 160636,
     "region": "mg"
   },
   "Guadeloupe1.fr": {

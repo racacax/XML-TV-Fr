@@ -18,6 +18,8 @@ class Tele7Jours extends AbstractProvider implements ProviderInterface
     private bool $enableDetails;
     public function __construct(Client $client, ?float $priority = null, array $extraParam = [])
     {
+        // The website answers "429 Too Many Requests" when requests are sent too fast
+        $this->minRequestInterval = (float) ($extraParam['tele7jours_request_interval'] ?? 0.5);
         parent::__construct($client, ResourcePath::getInstance()->getChannelPath('channels_tele7jours.json'), $priority ?? 0.6);
 
         if (isset($extraParam['tele7jours_enable_details'])) {

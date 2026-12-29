@@ -37,7 +37,10 @@ class SixPlay extends AbstractProvider implements ProviderInterface
                 $page++;
             }
             foreach ($json[$channelId] as $program) {
-                $startDate = new \DateTimeImmutable('@'.strtotime($program['real_diffusion_start_date']));
+                // The real dates are missing for some channels (Gulli): the planned ones are used instead
+                $start = strtotime($program['real_diffusion_start_date'] ?? $program['diffusion_start_date']);
+                $end = strtotime($program['real_diffusion_end_date'] ?? $program['diffusion_end_date']);
+                $startDate = new \DateTimeImmutable('@'.$start);
                 if ($startDate < $minDate) {
                     continue;
                 } elseif ($startDate > $maxDate) {
@@ -61,7 +64,7 @@ class SixPlay extends AbstractProvider implements ProviderInterface
                         break;
                     }
                 }
-                $programObj = Program::withTimestamp(strtotime($program['real_diffusion_start_date']), strtotime($program['real_diffusion_end_date']));
+                $programObj = Program::withTimestamp($start, $end);
                 $programObj->addTitle($program['title']);
                 $programObj->addSubTitle(@$program['subtitle']);
                 $programObj->addDesc(@$program['description']);

@@ -483,10 +483,6 @@
     "name": "BFM ALSACE",
     "icon": "https://www.programme-tv.net/imgre/fit/~2~channel~8bb328e022ffe2db.png/480x480/quality/100/bfm-alsace.png"
   },
-  "AlticeStudio.fr": {
-    "name": "Altice Studio",
-    "icon": "https://upload.wikimedia.org/wikipedia/fr/7/71/Altice_studio_logo.png"
-  },
   "AmazonPrime1.fr": {
     "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Amazon_Prime_Video_logo.svg/640px-Amazon_Prime_Video_logo.svg.png",
     "name": "Amazon Prime 1"
@@ -1620,10 +1616,6 @@
     "icon": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/Channel11100x100fondblanc.png",
     "name": "Canal 11"
   },
-  "Canal21.fr": {
-    "icon": "https://static-cdn.tv.sfr.net/data/logos/tv_services/Canal_21_color.png",
-    "name": "Canal 21"
-  },
   "Canal24Horas.es": {
     "name": "Canal 24 Horas",
     "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Logo_TVE-24h.svg/2399px-Logo_TVE-24h.svg.png"
@@ -1951,10 +1943,6 @@
   "CanalPlusPremiereOuest.af": {
     "name": "CANAL+ PREMIERE OUEST",
     "icon": "https://thumb.canalplus.pro/http/unsafe/640x480/filters:quality(100)/canalplus-cdn.canal-plus.io/p1/channel/180018/canal-ouah/CHN43FB/CANALPREMIERE_640x480-Copie-YBjd?=.png"
-  },
-  "CanalPlusSeries.fr": {
-    "name": "Canal+ Series",
-    "icon": "https://focus.telerama.fr/500x500/0000/00/01/clear-1563.png"
   },
   "CanalPlusSeries.frdrom": {
     "name": "CANAL+ SERIES",
@@ -4784,10 +4772,6 @@
     "name": "MTV LEBANON",
     "icon": "https://thumb.canalplus.pro/http/unsafe/640x480/filters:quality(100)/canalplus-cdn.canal-plus.io/p1/channel/180081/canal-ouah/CHN43FB/MTVLEBANON_myCANAL_640x4801?=.png"
   },
-  "MTVRocks.fr": {
-    "name": "MTV Rocks",
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD7fcvXQKoOF10r_ukFfg14GymSHvnEKy2UldAWDfb2ld1WHrbT1zw4dhQf7s&amp;s"
-  },
   "MUCHHD.ca": {
     "name": "MUCHHD",
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWb0b1Jg2HDDWYoNx87XQvbi_0qIHWc8aJ7gsCcIFCBqEVrWu9eKWN724c3Pk&amp;s"
@@ -4933,7 +4917,7 @@
     "icon": "http://cdn.startimestv.com/banner/legacy/c_1431737332.png"
   },
   "MirabelleTV.fr": {
-    "name": "VIA Mirabelle",
+    "name": "Moselle TV",
     "icon": "https://static-cdn.tv.sfr.net/data/logos/tv_services/VIA_Mirabelle_color.png"
   },
   "Mishapi.af": {
@@ -7203,10 +7187,6 @@
     "name": "TLC",
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5dPl46RvzexAwMyccWD6zDYFqJrWfyK-Oqco_PX34B3qAqMNj3g_FAMCXSVw&amp;s"
   },
-  "TLC.fr": {
-    "name": "TLC",
-    "icon": "https://thumb.canalplus.pro/http/unsafe/640x480/filters:quality(100)/canalplus-cdn.canal-plus.io/p1/channel/1097/canal-ouah/CHN43FB/CHN43FB_1097_20240611-L4JP?=.png"
-  },
   "TLCH.ca": {
     "name": "TLCH",
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbP0k0ZowHa1z02tO2ZtPDA2rvriOFwrOnzAzEF9R-IhnJFAKxtejQ4rxe5q4&amp;s"
@@ -7589,7 +7569,7 @@
   },
   "TVMEstParisien.fr": {
     "icon": "https://static-cdn.tv.sfr.net/data/logos/tv_services/TELE_VISION_MONTREUIL_color.png",
-    "name": "TELE-VISION MONTREUIL"
+    "name": "vià93"
   },
   "TVMauritanie.af": {
     "name": "TV Mauritanie",
@@ -7660,7 +7640,7 @@
     "icon": "https://thumb.canalplus.pro/http/unsafe/640x480/filters:quality(100)/canalplus-cdn.canal-plus.io/p1/channel/180272/canal-ouah/CHN43FB/TVT_myCANAL_640x480?=.png"
   },
   "TVTours.fr": {
-    "name": "TV Tours",
+    "name": "Val de Loire TV",
     "icon": "https://www.programme-tv.net/imgre/fit/~2~channel~069614a025efebd6.png/480x480/quality/100/tv-tours.png"
   },
   "TVVendee.fr": {
@@ -7752,7 +7732,7 @@
     "name": "TELEGOHELLE"
   },
   "TeleGrenobleIsere.fr": {
-    "name": "Télé Grenoble",
+    "name": "TG+",
     "icon": "https://www.programme-tv.net/imgre/fit/~2~channel~a9c6360b76772dd2.png/480x480/quality/100/tele-grenoble-isere.png"
   },
   "TeleKreol.frdrom": {
@@ -7940,7 +7920,7 @@
     "icon": "http://cdn.startimestv.com/static/files/console/22d71cdd-b59d-4f2f-88d7-c8b70bca2119.jpg"
   },
   "TopSanteTV.fr": {
-    "name": "Top Santé TV",
+    "name": "Doctissimo TV",
     "icon": "https://freebox.cdn.scw.iliad.fr/large_top_sante_ea66c2d6c5.jpg"
   },
   "TouteHistoire.fr": {
@@ -8046,10 +8026,6 @@
   "TraceToca.fr": {
     "name": "Trace Toca",
     "icon": "https://media.umbraco.io/trace-backoffice/aisj3x2s/01_2024_trace-_eng_tv-channels-logos-with-zone-inclusion_trace-toca_-angola-c-verde-mozambique_1200x800_v1.jpg"
-  },
-  "TraceTropical.fr": {
-    "name": "Trace Tropical",
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZjYaCZUHfwSB1sDQf0PzbUDiV0QuRvOe3_71eJSgUphA_fj2yGS9oeYhk1w&amp;s"
   },
   "TraceUK.uk": {
     "name": "TRACE UK",
@@ -8187,14 +8163,6 @@
     "name": "VAULTHD",
     "icon": "https://cdn.tvpassport.com/image/station/640x480/v2/s80167_h15_ac.png"
   },
-  "VH1.fr": {
-    "name": "VH1",
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQytdEW8hexcyLQuA5JkBO4_aZBs3_JPI9uK1aYWtmJuf-xA8WN9v8_VJsoTw&amp;s"
-  },
-  "VH1Classic.fr": {
-    "name": "VH1 Classic",
-    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSP_d4dzC_OxuU1tK8kVzLy8gTfuoG95QKbCTSAC2aFCPEWe2rByUXS883FBVM&amp;s"
-  },
   "VIEHD.ca": {
     "name": "VIEHD",
     "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6UGtJlffzIkZuW_33Jut7p7nuDMDaKvAJwJbP0IOvkifx6rC6KjmuaiqWZQ&amp;s"
@@ -8298,10 +8266,6 @@
   "ViaOccitanieToulouse.fr": {
     "icon": "https://static-cdn.tv.sfr.net/data/logos/tv_services/via31_color.png",
     "name": "vià31"
-  },
-  "Vier.be": {
-    "name": "Vier",
-    "icon": "https://www.programme-tv.net/imgre/fit/~2~channel~9dd9f700e9e26fd0.png/480x480/quality/100/vier.png"
   },
   "Vijf.be": {
     "name": "Vijf",
@@ -8870,5 +8834,9 @@
   "MakulaKika.af": {
     "name": "Makula Kika",
     "icon": "https://cdn.startimestv.com/static/files/console/3a85eee3-0a0d-4a4a-b371-e4f4584b862d.jpg"
+  },
+  "LEspritSorcier.fr": {
+    "name": "VASCO",
+    "icon": "https://static-cdn.tv.sfr.net/data/img/apps/chaines/logos/vasco-100x100.png"
   }
 }

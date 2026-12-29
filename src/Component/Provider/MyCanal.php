@@ -70,6 +70,7 @@ class MyCanal extends AbstractProvider implements ProviderInterface
         'yt' => 'cpreu',
         'nc' => 'cpncl',
         'ne' => 'cpafr',
+        'pf' => 'cppyf',
         'pl' => 'cppol',
         'cf' => 'cpafr',
         'cd' => 'cpafr',
