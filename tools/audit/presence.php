@@ -34,7 +34,7 @@ if ($class === null) {
     exit(1);
 }
 $params = [];
-foreach (['mycanal', 'telerama', 'teleloisirs', 'tele7jours', 'sudinfo', 'telecablesat', 'tivi5mondeusa', 'oqee', 'proximus', 'voo', 'tv5global', 'linternaute', 'nouvelobs', 'ouestfrance', 'tele2semaines'] as $name) {
+foreach (['mycanal', 'telerama', 'teleloisirs', 'tele7jours', 'sudinfo', 'telecablesat', 'tivi5mondeusa', 'oqee', 'proximus', 'voo', 'tv5global', 'linternaute', 'nouvelobs', 'ouestfrance', 'tele2semaines', 'tvhebdo'] as $name) {
     $params[$name . '_enable_details'] = false;
 }
 $channels = array_keys(json_decode(file_get_contents(ResourcePath::getInstance()->getChannelPath("channels_$provider.json")), true));

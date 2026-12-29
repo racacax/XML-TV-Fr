@@ -110,6 +110,8 @@ Certains providers acceptent des paramètres de configuration spécifiques trans
 | `telecablesat_request_interval` | Telecablesat | nombre | `1` | Délai minimal en secondes entre deux requêtes envoyées au site (très sensible au rate limit), partagé entre les threads. `0` désactive la limite. |
 | `tele7jours_request_interval` | Tele7Jours | nombre | `0.5` | Délai minimal en secondes entre deux requêtes envoyées au site (limite de requêtes), partagé entre les threads. `0` désactive la limite. |
 | `cogeco_request_interval` | Cogeco | nombre | `0.5` | Délai minimal en secondes entre deux requêtes envoyées au site (limite de requêtes), partagé entre les threads. `0` désactive la limite. Cogeco envoie une requête par programme : le délai allonge nettement la génération. |
+| `tvhebdo_enable_details` | TVHebdo | booléen | `true` | Active la récupération de la description, du genre, de l'année et des crédits (une requête par programme). |
+| `tvhebdo_proxy` | TVHebdo | tableau `[préfixe, suffixe]` | aucun | Le site n'est accessible que depuis le Canada. Ailleurs, permet de passer par un proxy web : l'URL appelée est `préfixe + URL encodée + suffixe`. |
 | `ouestfrance_enable_details` | OuestFrance | booléen | `true` | Active la récupération de la description, de l'année et des crédits (une requête par programme). Désactiver ne conserve que la grille (les titres tronqués sont tout de même complétés). |
 
 ```json
