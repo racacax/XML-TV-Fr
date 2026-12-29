@@ -259,7 +259,7 @@
     "id": 470,
     "name": "BBC2"
   },
-  "2MMaroc.fr": {
+  "2MMonde.fr": {
     "id": 606,
     "name": "2M Maroc"
   },
@@ -426,10 +426,6 @@
   "NT1.fr": {
     "id": 593,
     "name": "TFX"
-  },
-  "TLC.fr": {
-    "id": 497,
-    "name": "TLC France"
   },
   "TV5Monde.fr": {
     "id": 416,
